@@ -1,0 +1,202 @@
+# ─────────────────────────────────────────────────────────────
+#  Textes du site Loïc & Davina
+#  Modifie uniquement ce qui est à droite des « : ».
+#  - Mets le texte entre guillemets droits "…" s'il contient « : » ou « # ».
+#  - Pas de tabulation : seulement des espaces pour l'indentation.
+#  - Tu peux utiliser un peu de HTML : <br> (retour à la ligne), <em>…</em> (italique).
+#  - Les listes commencent par « - ». Ajoute ou supprime des lignes librement.
+# ─────────────────────────────────────────────────────────────
+
+site:
+  titre_onglet: "Loïc & Davina · 12 juin 2027"
+  bandeau: "Maquette D · « Sous l'olivier », retouché avec les idées des mariés · lieux réels, textes provisoires"
+  pied: "Loïc &amp; Davina · 12 juin 2027"
+
+menu:
+  - texte: Les mariés
+    lien: "#maries"
+  - texte: Les lieux
+    lien: "#lieux"
+  - texte: Carte du bal
+    lien: "#programme"
+  - texte: Contacts
+    lien: "#contacts"
+  - texte: Cadeaux & apéro
+    lien: "#cadeaux"
+  - texte: RSVP
+    lien: "#rsvp"
+
+accueil:
+  monogramme: "L&amp;D"
+  invitation: Vous êtes cordialement, et très tendrement, invités
+  prenoms: "Loïc <em>&amp;</em> Davina"
+  date: 12 juin 2027
+  phrase: Ils ont longtemps gardé le secret. Ce soir-là, ils le partagent avec vous, et seulement avec vous.
+
+maries:
+  surtitre: Notre histoire
+  titre: Les mariés
+  portraits:
+    - prenom: Loïc
+      photo: Photo de Loïc
+      texte: Toujours le sourire, une douceur qui désarme et un second degré à toute épreuve. Il écoute comme personne, connaît tout le monde, et n'est jamais le premier à quitter la piste.
+    - prenom: Davina
+      photo: Photo de Davina
+      texte: Élégante en toutes circonstances, avec un sourire qui en dit toujours un peu plus qu'elle.
+  histoire:
+    - quand: Au Cèdre
+      titre: La première rencontre
+      texte: Tout commence au groupe de jeunes de l'église du Cèdre. Nous nous plaisons déjà, sans le savoir. Mais Dieu avait prévu d'écrire ce chapitre un peu plus tard.
+    - quand: Quelques années plus tard
+      titre: Le sport s'en mêle
+      texte: Le sport nous rapproche. Quelques échanges, des moments partagés, et une complicité qui grandit pas à pas.
+    - quand: Au pub
+      titre: Notre premier rendez-vous
+      texte: "Un cadre d'un raffinement rare, digne des plus grandes histoires d'amour. Romantique, ou presque? Loïc annonce vite la couleur : il sait ce qu'il veut et ne tourne pas autour du pot."
+    - quand: Peu après
+      titre: Le premier « Je t'aime »
+      texte: Mais qui donc la prononcé? Aller voir la petite indiscrétion et voter pour le découvrir
+    - quand: En Thaïlande
+      titre: La demande
+      texte: Une plage, un coucher de soleil, un genou à terre. Un décor de rêve pour une question qui allait changer nos vies.
+    - quand: Juin 2027
+      titre: Un nouveau chapitre
+      texte: Trois belles années de complicité, de rires, d'amour et de foi. Et le début de toute une vie à deux et plus.
+  quiz:
+    surtitre: Petite indiscrétion
+    question: Qui a fait le premier pas ?
+    choix:
+      - Loïc
+      - Davina
+    reponse: Lui dit que c'est lui. Elle dit qu'elle l'a laissé croire. Vous avez donc raison… à moitié.
+
+lieux:
+  surtitre: Nos adresses secrètes
+  titre: Les lieux
+  ceremonie:
+    surtitre: Cérémonie
+    heure: 14h00
+    nom: Temple d'Aubonne
+    adresse: Place du Temple 20<br>1170 Aubonne
+    pratique: "Venez en avance : les parkings sont à 9–12 minutes à pied du temple, et les places sont comptées. Covoiturez !<br>Parkings (voir le plan) : <a href='https://maps.app.goo.gl/UHkZu1ze2eZzyAXB6' target='_blank' rel='noopener'>zone rose</a> · <a href='https://maps.app.goo.gl/L9WVESRNp7ptUPqA6' target='_blank' rel='noopener'>zone orange</a> · <a href='https://maps.app.goo.gl/beMr47moNu4fSoQh6' target='_blank' rel='noopener'>zone bleue</a><br>En train : arrêt Allaman, puis bus jusqu'à «&nbsp;Aubonne, Gare&nbsp;», et 6 minutes à pied."
+    bouton_route: Prendre la route
+    lien_route: "https://www.google.com/maps/search/?api=1&query=Temple+d%27Aubonne,+Place+du+Temple+20,+1170+Aubonne"
+    bouton_parking: Garer son carrosse
+    lien_parking: "img/plan-parkings-aubonne.jpg"
+  cortege:
+    surtitre: Le cortège
+    heure: 16h30
+    depart: Rassemblement à la sortie d'Aubonne, sur la petite route parallèle à la Route de Féchy
+    texte: On suit la voiture des mariés, feux allumés et klaxons de rigueur. Dépasser est interdit, flâner est permis.
+    conseils:
+      - "Rejoignez la <a href='https://maps.app.goo.gl/Y8Uu4u1NASgoAkRLA' target='_blank' rel='noopener'>Route de Féchy</a>, puis prenez la petite route parallèle, sur la droite."
+      - "Roulez une minute jusqu'au croisement avec un chemin de campagne : c'est le <a href='https://maps.app.goo.gl/bsNZ7V8Hg8uUisdG6' target='_blank' rel='noopener'>point de rassemblement</a>. Attendez en file, les uns derrière les autres."
+      - La voiture des mariés passera en tête. Suivez-la jusqu'au Château de Luins.
+      - "On part à l'heure pile. En retard ou perdu ? Voici l'<a href='https://www.google.com/maps/dir/?api=1&origin=46.486279,6.378563&destination=Ch%C3%A2teau+de+Luins,+Route+du+Village+23,+1184+Luins&travelmode=driving' target='_blank' rel='noopener'>itinéraire complet</a>."
+      - Des rubans vous attendent au départ pour habiller vos rétroviseurs.
+      - Sans voiture ? Les témoins vous trouvent une place.
+    bouton: Point de départ
+    lien: "https://maps.app.goo.gl/bsNZ7V8Hg8uUisdG6"
+  apero:
+    surtitre: Apéritif
+    heure: 17h00
+    nom: Château de Luins
+    adresse: Route du Village 23<br>1184 Luins
+    pratique: "On trinque dans la cour du château. Talons hauts : les pavés et les graviers ne pardonnent rien, faites attention !"
+    bouton_route: Prendre la route
+    lien_route: "https://maps.app.goo.gl/SRNmRn5TQ62iguEZ8"
+    bouton_parking: Garer son carrosse
+    lien_parking: "#"
+  acces_prive:
+    surtitre: Accès privé
+    texte: "Pour les invités du dîner : le mot de passe se trouve sur votre faire-part."
+    champ: Mot de passe
+    bouton: Entrer
+    erreur: Code incorrect
+    aide: "(Mot de passe de démonstration : OLIVE)"
+    # Attention : ce fichier est public. Le mot de passe et l'adresse du dîner
+    # ci-dessous peuvent être lus par quelqu'un de curieux. À sécuriser avant la mise en ligne.
+    mot_de_passe: OLIVE
+  diner:
+    surtitre: Le dîner
+    heure: 19h30
+    nom: Château de Luins
+    adresse: "On ne bouge pas : la table est dressée sous le grand arbre du château."
+    phrase: Merci de garder le secret.
+
+programme:
+  surtitre: Le déroulé de la soirée
+  titre: Carte du bal
+  etapes:
+    - heure: 14h30
+      texte: Le « oui »
+    - heure: 16h00
+      texte: Portraits &amp; embrassades
+    - heure: 17h00
+      texte: Apéritif dans la cour du château
+    - heure: 19h30
+      texte: Dîner sous l'arbre
+    - heure: 22h00
+      texte: Première danse
+    - heure: 23h00
+      texte: La piste vous appartient
+    - heure: "…"
+      texte: Ce qui suit reste entre nous
+  tenue: "Code vestimentaire : chic, avec une pointe d'audace.<br>Messieurs, la cravate est de rigueur, jusqu'à ce qu'elle ne le soit plus."
+
+contacts:
+  surtitre: Une question ?
+  titre: Contacts
+  personnes:
+    - nom: Prénom Nom
+      role: Maître de cérémonie
+      telephone: 079 000 00 00
+    - nom: Prénom Nom
+      role: Témoin de Loïc
+      telephone: 079 000 00 00
+    - nom: Prénom Nom
+      role: Témoin de Davina
+      telephone: 079 000 00 00
+  questions:
+    - question: Les enfants sont-ils les bienvenus ?
+      reponse: Réponse à compléter avec les mariés.
+    - question: Où dormir ?
+      reponse: Quelques hôtels et chambres d'hôtes à proximité, liste à venir.
+    - question: Puis-je préparer une surprise ?
+      reponse: Avec plaisir, mais parlez-en d'abord au maître de cérémonie.
+
+cadeaux:
+  surtitre: Avec gratitude
+  titre: Cadeaux &amp; apéro
+  cadeaux:
+    titre: Cadeaux
+    texte: Votre présence est notre plus beau cadeau. Si vous souhaitez nous gâter, nous rêvons d'un voyage de noces au soleil.
+    bouton: Participer
+    lien: "#"
+  apero:
+    titre: Aider pour l'apéro
+    texte: "Nous avons besoin de quelques mains et de quelques douceurs :"
+    besoins:
+      - Tartes et cakes salés
+      - Desserts
+      - Aide au service
+    bouton: Je participe
+    lien: "#"
+  note: Les boutons ouvriront un formulaire en ligne (Tally ou Google Forms).
+
+rsvp:
+  surtitre: Réponse souhaitée <span style="white-space:nowrap">avant le 12 mars</span>
+  titre: RSVP
+  nom: Nom et prénom
+  presence: Serez-vous des nôtres ?
+  oui: Avec joie
+  non: À regret, non
+  adultes: Adultes
+  enfants: Enfants
+  regime: Régime alimentaire ou allergies
+  regime_exemple: Végétarien, sans gluten…
+  message: Un mot pour les mariés
+  bouton_oui: Je serai là
+  bouton_non: Envoyer ma réponse
+  merci_oui: Merci, à très bientôt.
+  merci_non: Merci de nous avoir prévenus. Vous nous manquerez.
