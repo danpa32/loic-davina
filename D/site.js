@@ -55,6 +55,7 @@ fetch('textes.yml', { cache: 'no-cache' })
     document.title = T.site.titre_onglet;
     remplir(document.body, T);
     document.body.classList.remove('chargement');
+    if (typeof pageListe === 'function') pageListe();
   })
   .catch(e => { console.error('textes.yml :', e); document.body.classList.add('erreur'); });
 
@@ -99,6 +100,7 @@ async function envoyer() {
     } else {
       console.warn('rsvp.url est vide : réponse non enregistrée', reponse);
     }
+    if (reponse.email) memoriserInvite(reponse);
     document.getElementById('merci-texte').innerHTML = non ? T.rsvp.merci_non : T.rsvp.merci_oui;
     form.style.display = 'none';
     document.getElementById('merci').style.display = 'block';
@@ -123,4 +125,12 @@ function verifier() {
     document.getElementById('code').value = '';
     document.getElementById('code').placeholder = p.erreur;
   }
+}
+
+// Garde prénom, nom et e-mail dans le navigateur pour pré-remplir les autres formulaires.
+function memoriserInvite(p) {
+  try { localStorage.setItem('invite', JSON.stringify({ prenom: p.prenom, nom: p.nom, email: p.email })); } catch (e) {}
+}
+function inviteMemorise() {
+  try { return JSON.parse(localStorage.getItem('invite')) || {}; } catch (e) { return {}; }
 }

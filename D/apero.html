@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Loïc & Davina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="chargement page-rsvp page-liste" data-page="apero">
+<div id="erreur-textes">Les textes n'ont pas pu être chargés (fichier textes.yml).<br>Ouvre le site via un serveur (python3 -m http.server), pas en double-cliquant sur le fichier.</div>
+<div class="demo" data-t="site.bandeau"></div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="branche" viewBox="0 0 140 30" fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M5 15 H135"/>
+    <path d="M30 15 q8 -12 18 -10 q-6 9 -18 10z M50 15 q8 12 18 10 q-6 -9 -18 -10z M70 15 q8 -12 18 -10 q-6 9 -18 10z M90 15 q8 12 18 10 q-6 -9 -18 -10z"/>
+    <circle cx="115" cy="12" r="3"/><circle cx="22" cy="18" r="3"/>
+  </symbol>
+</svg>
+
+<p class="retour"><a href="index.html#cadeaux" data-t="listes.retour"></a></p>
+
+<section id="accueil">
+  <div class="cadre">
+    <div class="mono" data-t="accueil.monogramme"></div>
+    <h1 data-t="accueil.prenoms"></h1>
+    <svg class="sep" style="margin-top:1.8rem;margin-bottom:0" height="30"><use href="#branche"/></svg>
+    <p class="date" data-t="accueil.date"></p>
+  </div>
+</section>
+
+<section id="liste" class="liste-plateaux-section">
+  <svg class="sep" height="30"><use href="#branche"/></svg>
+  <p class="kicker" data-t="liste_apero.surtitre"></p>
+  <h2 data-t="liste_apero.titre"></h2>
+  <p class="malice intro-liste" data-t="liste_apero.intro"></p>
+  <p class="etat" id="etat" role="status" data-t="listes.chargement"></p>
+  <div class="liste-plateaux" id="liste-elements"></div>
+</section>
+
+<dialog id="fenetre" aria-labelledby="fenetre-titre">
+  <button type="button" class="fermer" onclick="fermer()" data-aria-label="listes.fermer">×</button>
+  <p class="kicker" id="fenetre-titre" data-t="liste_apero.form_titre"></p>
+  <h3 id="fenetre-nom"></h3>
+  <form id="form-liste" onsubmit="event.preventDefault(); envoyerListe();">
+    <div class="nom-prenom">
+      <label><span data-t="listes.prenom"></span><input name="prenom" autocomplete="given-name" required></label>
+      <label><span data-t="listes.nom"></span><input name="nom" autocomplete="family-name" required></label>
+    </div>
+    <label><span data-t="listes.email"></span><input name="email" type="email" autocomplete="email" required></label>
+    <input name="site_web" class="pot-de-miel" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="label"><span data-t="liste_apero.places"></span>
+      <span class="compteur"><button type="button" onclick="compter('places', -1)" aria-label="Une place de moins">−</button><input id="places" type="number" min="1" max="1" value="1" aria-label="Nombre de places"><button type="button" onclick="compter('places', 1)" aria-label="Une place de plus">+</button></span>
+    </div>
+    <button class="bouton" id="envoi-liste"></button>
+    <p id="erreur-liste" class="erreur-envoi" role="alert" hidden></p>
+  </form>
+  <div id="merci-liste" hidden>
+    <p class="malice" data-t="liste_apero.merci"></p>
+    <button type="button" class="bouton ligne" onclick="fermer()" data-t="listes.fermer"></button>
+  </div>
+</dialog>
+
+<footer data-t="site.pied"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script src="site.js"></script>
+<script src="listes.js"></script>
+</body>
+</html>

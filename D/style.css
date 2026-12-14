@@ -4,6 +4,7 @@
   --terra: #C4683F; --brun: #4A3426;
   --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Jost', system-ui, sans-serif;
 }
+[hidden] { display: none !important; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { background: var(--blanc); color: var(--brun); font-family: var(--sans); font-weight: 300; line-height: 1.7; }
@@ -169,3 +170,67 @@ footer { text-align: center; padding: 3rem 1rem; font-family: var(--serif); font
 body.chargement > *:not(#erreur-textes) { visibility: hidden; }
 #erreur-textes { display: none; max-width: 560px; margin: 4rem auto; padding: 1.5rem; border: 1px solid var(--terra); color: var(--terra); text-align: center; }
 body.erreur #erreur-textes { display: block; }
+
+/* Pages Cadeaux et Apéro */
+.retour { max-width: 1060px; margin: 0 auto; padding: 1.2rem 1.5rem 0; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; }
+.retour a { color: var(--olive); text-decoration: none; }
+.retour a:hover { color: var(--terra); }
+.page-liste #liste { max-width: 1060px; }
+.intro-liste { max-width: 600px; margin-left: auto; margin-right: auto; }
+.etat { margin-top: 2.5rem; font-style: italic; color: var(--olive); }
+
+.grille-cadeaux { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2rem; margin-top: 3rem; text-align: left; }
+.cadeau { background: #fff; border: 1px solid var(--lin); padding: 1.4rem 1.4rem 1.8rem; display: flex; flex-direction: column; }
+.cadeau-photo { aspect-ratio: 4/3; margin: -1.4rem -1.4rem 1.2rem; background: linear-gradient(160deg, var(--lin), #d9cbb4); overflow: hidden; }
+.cadeau-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cadeau .description { font-size: .95rem; margin-top: .4rem; }
+.cadeau .prix { font-family: var(--serif); font-size: 1.5rem; color: var(--terra); margin-top: auto; padding-top: 1rem; }
+.jauge { height: 6px; background: var(--lin); margin-top: .6rem; }
+.jauge span { display: block; height: 100%; background: var(--olive); transition: width .6s; }
+.reunis { font-size: .8rem; color: var(--olive); margin-top: .4rem; }
+.cadeau .bouton { align-self: flex-start; }
+.termine-texte { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--olive); margin-top: 1.2rem; }
+.cadeau.termine .jauge span { background: var(--terra); }
+
+.liste-plateaux { margin: 3rem auto 0; max-width: 760px; text-align: left; border-top: 1px solid var(--lin); }
+.plateau { display: grid; grid-template-columns: 1fr 150px 210px; gap: 1rem 2rem; align-items: center; padding: 1.5rem 0; border-bottom: 1px solid var(--lin); }
+.plateau .detail { font-size: .85rem; color: var(--olive); margin-top: .2rem; }
+.plateau .precision { font-family: var(--serif); font-style: italic; margin-top: .2rem; }
+.plateau .aides { font-size: .85rem; color: var(--terra); margin-top: .3rem; }
+.plateau .bouton { margin: 0; white-space: nowrap; width: 100%; text-align: center; padding-left: .8rem; padding-right: .8rem; }
+.plateau .termine-texte { margin: 0; text-align: center; }
+.plateau.termine h3 { color: var(--olive-clair); }
+.plateau-places { text-align: center; }
+.plateau-places small { font-size: .75rem; color: var(--olive); }
+.pastilles { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; max-width: 150px; margin-bottom: .3rem; }
+.pastilles span { width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--terra); }
+.pastilles span.prise { background: var(--terra); }
+
+dialog { border: 1px solid var(--olive-clair); outline: 1px solid var(--olive-clair); outline-offset: 7px; background: #fff; color: var(--brun);
+         width: min(520px, calc(100vw - 2.5rem)); max-height: calc(100vh - 3rem); padding: 2.8rem 2.2rem; margin: auto; text-align: center; }
+dialog::backdrop { background: rgba(74, 52, 38, .45); backdrop-filter: blur(2px); }
+dialog .fermer { position: absolute; top: .6rem; right: .9rem; border: none; background: none; font-size: 1.8rem; line-height: 1; color: var(--olive); cursor: pointer; }
+dialog .fermer:hover { color: var(--terra); }
+dialog h3 { margin-bottom: .5rem; }
+dialog form { margin-top: 1.2rem; }
+.paiement { display: grid; gap: 1.2rem; margin-top: 1.6rem; text-align: left; }
+.moyen { border: 1px solid var(--lin); padding: 1.2rem 1.2rem 1rem; }
+.moyen .kicker { font-size: .8rem; margin-bottom: .6rem; text-align: center; }
+.qr-facture { width: 190px; margin: .4rem auto 0; }
+.qr-facture svg { display: block; width: 100%; height: auto; }
+.qr-aide { font-size: .8rem; text-align: center; margin-top: .6rem; }
+.moyen .bouton { display: block; margin: .8rem auto 1rem; }
+.copiable { display: grid; grid-template-columns: 5.5rem 1fr auto; gap: .6rem; align-items: baseline; padding: .35rem 0; }
+.copiable:empty { display: none; }
+.copiable .etiquette { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--olive); }
+.copiable .valeur { font-weight: 400; overflow-wrap: anywhere; }
+.copier { border: 1px solid var(--olive-clair); background: none; color: var(--olive); font: 400 .7rem var(--sans); letter-spacing: .1em; text-transform: uppercase; padding: .25rem .6rem; cursor: pointer; }
+.copier:hover { border-color: var(--terra); color: var(--terra); }
+
+@media (max-width: 600px) {
+  .plateau { grid-template-columns: 1fr 120px; }
+  .plateau .bouton { width: auto; }
+  .plateau .termine-texte { text-align: left; }
+  .plateau .bouton, .plateau .termine-texte { grid-column: 1 / -1; justify-self: start; }
+  dialog { padding: 2.4rem 1.3rem; }
+}

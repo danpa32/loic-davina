@@ -174,19 +174,69 @@ cadeaux:
   titre: Cadeaux &amp; apéro
   cadeaux:
     titre: Cadeaux
-    texte: Votre présence est notre plus beau cadeau. Si vous souhaitez nous gâter, nous rêvons d'un voyage de noces au soleil.
-    bouton: Participer
-    lien: "#"
+    texte: Votre présence est notre plus beau cadeau. Si vous souhaitez nous gâter, quelques envies vous attendent.
+    bouton: Voir la liste
+    lien: cadeaux.html
   apero:
     titre: Aider pour l'apéro
-    texte: "Nous avons besoin de quelques mains et de quelques douceurs :"
-    besoins:
-      - Tartes et cakes salés
-      - Desserts
-      - Aide au service
-    bouton: Je participe
-    lien: "#"
-  note: Les boutons ouvriront un formulaire en ligne (Tally ou Google Forms).
+    texte: Le traiteur s'occupe d'une bonne partie, le reste vient de vous. Choisissez votre plateau !
+    bouton: Je mets la main à la pâte
+    lien: apero.html
+
+# Textes communs aux pages Cadeaux et Apéro
+listes:
+  retour: ← Retour au site
+  chargement: La liste arrive…
+  erreur_chargement: "La liste n'a pas pu être chargée. Réessayez dans un instant."
+  vide: La liste se prépare, revenez bientôt !
+  prenom: Prénom
+  nom: Nom
+  email: Adresse e-mail
+  envoi_en_cours: Envoi en cours…
+  erreur_envoi: "Oups, ça n'est pas parti. Réessayez dans un instant, ou écrivez-nous directement."
+  fermer: Fermer
+  annuler: Annuler
+
+liste_cadeaux:
+  surtitre: Avec gratitude
+  titre: La liste de cadeaux
+  intro: "Votre présence est notre plus beau cadeau. Si vous souhaitez nous gâter, voici quelques envies : participez à la hauteur de votre choix, tout rejoint une même cagnotte."
+  reunis: déjà réunis
+  offert: Offert, merci !
+  bouton: Participer
+  form_titre: Participer à
+  montant: Montant (CHF)
+  message: Un mot pour les mariés
+  envoyer: Je participe
+  merci: "Merci infiniment ! Voici comment nous faire parvenir votre participation :"
+  par_twint: Par Twint
+  par_banque: Par virement
+  qr_aide: "Scannez ce code avec l'app de votre banque : le virement se remplit tout seul. Sur téléphone, enregistrez l'image puis ouvrez-la depuis l'app."
+  telecharger: Enregistrer le code
+  twint: Numéro
+  iban: IBAN
+  titulaire: Au nom de
+  reference: Mention
+  copier: Copier
+  copie: Copié !
+  paiement_absent: Nous vous enverrons les détails par e-mail.
+
+liste_apero:
+  surtitre: Mettre la main à la pâte
+  titre: "L'apéro, c'est vous !"
+  intro: "Le traiteur s'occupe de l'essentiel, et vous apportez le reste. Chaque élément est découpé en places : prenez-en une ou plusieurs. Merci de tout apporter prêt à servir, sur un plateau."
+  au_total: au total
+  par_place: par place
+  libres: "places libres sur"
+  libre: "place libre sur"
+  complet: Complet, merci !
+  avec: "Déjà de la partie :"
+  bouton: Je m'en occupe
+  form_titre: Je m'occupe de
+  places: Nombre de places
+  envoyer: Je m'inscris
+  merci: "Merci ! C'est noté, on compte sur vous. Petit rappel quelques jours avant le grand jour."
+  erreur_complet: "Quelqu'un a été plus rapide ! Il ne reste plus assez de places : la liste vient d'être mise à jour."
 
 rsvp:
   surtitre: "Le carnet de bal se remplit !"
