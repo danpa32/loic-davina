@@ -11,6 +11,10 @@ site:
   titre_onglet: "Loïc & Davina · 12 juin 2027"
   bandeau: "Maquette D · « Sous l'olivier », retouché avec les idées des mariés · lieux réels, textes provisoires"
   pied: "Loïc &amp; Davina · 12 juin 2027"
+  # Page d'arrivée sur le site :
+  #   rsvp      = on arrive d'abord sur le formulaire de réponse (période des réponses)
+  #   programme = on arrive sur le site complet (après la date limite)
+  accueil: rsvp
 
 menu:
   - texte: Les mariés
@@ -135,7 +139,7 @@ programme:
     - heure: 17h00
       texte: Apéritif dans la cour du château
     - heure: 19h30
-      texte: Dîner sous l'arbre
+      texte: Dîner
     - heure: 22h00
       texte: Première danse
     - heure: 23h00
@@ -185,9 +189,14 @@ cadeaux:
   note: Les boutons ouvriront un formulaire en ligne (Tally ou Google Forms).
 
 rsvp:
-  surtitre: Réponse souhaitée <span style="white-space:nowrap">avant le 12 mars</span>
+  surtitre: "Le carnet de bal se remplit !"
   titre: RSVP
-  nom: Nom et prénom
+  # Adresse de l'application Apps Script qui écrit dans le Google Sheet des mariés.
+  # Vide = mode maquette : le formulaire affiche le merci sans rien enregistrer.
+  url: "https://script.google.com/macros/s/AKfycbx2dAtmcgJ483mdlQc7YLJS_m53Ieo5OCom4dE7mDjXqRfLH0GDAR1vEc0iy8QV-MFn/exec"
+  prenom: Prénom
+  nom: Nom
+  email: Adresse e-mail
   presence: Serez-vous des nôtres ?
   oui: Avec joie
   non: À regret, non
@@ -198,5 +207,13 @@ rsvp:
   message: Un mot pour les mariés
   bouton_oui: Je serai là
   bouton_non: Envoyer ma réponse
-  merci_oui: Merci, à très bientôt.
-  merci_non: Merci de nous avoir prévenus. Vous nous manquerez.
+  merci_oui: "Votre place est gardée au chaud. On a déjà hâte de trinquer avec vous !"
+  merci_non: "Vous allez nous manquer !"
+  # Page RSVP : lien vers le reste du site
+  voir_programme: Découvrir le programme sans répondre tout de suite
+  bouton_programme: Découvrir le programme
+  # Site complet : encart qui renvoie vers la page RSVP
+  appel: Il nous reste une place à table, et elle porte votre nom.
+  bouton_repondre: Répondre
+  envoi_en_cours: Envoi en cours…
+  erreur: "Oups, votre réponse n'est pas partie. Réessayez dans un instant, ou écrivez-nous directement."
