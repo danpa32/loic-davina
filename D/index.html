@@ -11,7 +11,6 @@
 </head>
 <body class="chargement" data-page="site">
 <div id="erreur-textes">Les textes n'ont pas pu être chargés (fichier textes.yml).<br>Ouvre le site via un serveur (python3 -m http.server), pas en double-cliquant sur le fichier.</div>
-<div class="demo" data-t="site.bandeau"></div>
 
 <svg width="0" height="0" style="position:absolute">
   <symbol id="branche" viewBox="0 0 140 30" fill="none" stroke="currentColor" stroke-width="1">
@@ -77,20 +76,6 @@
       <p class="pratique" data-t="pratique"></p>
       <div class="actions"><a class="bouton" data-t="bouton_route" data-href="lien_route"></a><a class="bouton ligne" data-t="bouton_parking" data-href="lien_parking"></a></div>
     </div>
-  </div>
-  <div class="secret" data-dans="lieux.acces_prive">
-    <svg class="sep" style="margin-top:2rem" height="30"><use href="#branche"/></svg>
-    <p class="kicker" data-t="surtitre"></p>
-    <p data-t="texte"></p>
-    <form class="acces" onsubmit="event.preventDefault(); verifier();">
-      <input id="code" data-placeholder="champ" data-aria-label="champ" autocomplete="off"><button class="bouton" data-t="bouton"></button>
-    </form>
-    <p style="font-size:.8rem;opacity:.6;margin-top:.5rem" data-t="aide"></p>
-  </div>
-  <div class="cadre cache" id="diner" data-dans="lieux.diner">
-    <p class="kicker" data-t="surtitre"></p><p class="heure" data-t="heure"></p><h3 data-t="nom"></h3>
-    <p data-t="adresse"></p>
-    <p class="malice" data-t="phrase"></p>
   </div>
 </section>
 

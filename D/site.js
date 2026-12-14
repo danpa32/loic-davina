@@ -117,15 +117,6 @@ async function envoyer() {
 function repondre() {
   document.getElementById('reponse').innerHTML = T.maries.quiz.reponse;
 }
-function verifier() {
-  const p = T.lieux.acces_prive;
-  if (document.getElementById('code').value.trim().toUpperCase() === String(p.mot_de_passe).toUpperCase()) {
-    document.getElementById('diner').style.display = 'block';
-  } else {
-    document.getElementById('code').value = '';
-    document.getElementById('code').placeholder = p.erreur;
-  }
-}
 
 // Garde prénom, nom et e-mail dans le navigateur pour pré-remplir les autres formulaires.
 function memoriserInvite(p) {

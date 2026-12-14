@@ -9,7 +9,6 @@
 
 site:
   titre_onglet: "Loïc & Davina · 12 juin 2027"
-  bandeau: "Maquette D · « Sous l'olivier », retouché avec les idées des mariés · lieux réels, textes provisoires"
   pied: "Loïc &amp; Davina · 12 juin 2027"
   # Page d'arrivée sur le site :
   #   rsvp      = on arrive d'abord sur le formulaire de réponse (période des réponses)
@@ -111,22 +110,6 @@ lieux:
     lien_route: "https://maps.app.goo.gl/SRNmRn5TQ62iguEZ8"
     bouton_parking: Garer son carrosse
     lien_parking: "#"
-  acces_prive:
-    surtitre: Accès privé
-    texte: "Pour les invités du dîner : le mot de passe se trouve sur votre faire-part."
-    champ: Mot de passe
-    bouton: Entrer
-    erreur: Code incorrect
-    aide: "(Mot de passe de démonstration : OLIVE)"
-    # Attention : ce fichier est public. Le mot de passe et l'adresse du dîner
-    # ci-dessous peuvent être lus par quelqu'un de curieux. À sécuriser avant la mise en ligne.
-    mot_de_passe: OLIVE
-  diner:
-    surtitre: Le dîner
-    heure: 19h30
-    nom: Château de Luins
-    adresse: "On ne bouge pas : la table est dressée sous le grand arbre du château."
-    phrase: Merci de garder le secret.
 
 programme:
   surtitre: Le déroulé de la soirée
