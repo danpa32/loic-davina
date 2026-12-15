@@ -35,9 +35,22 @@ function contenuQR(p, montant) {
   ].join('\r\n');
 }
 
+// IBAN accepté par une QR-facture sans référence : suisse ou liechtensteinois, 21 caractères,
+// clé de contrôle juste, et pas un QR-IBAN (IID 30000–31999, qui exige une référence QR).
+function ibanQR(iban) {
+  const v = String(iban || '').replace(/\s/g, '').toUpperCase();
+  if (!/^(CH|LI)\d{7}[0-9A-Z]{12}$/.test(v)) return false;
+  const iid = Number(v.slice(4, 9));
+  if (iid >= 30000 && iid <= 31999) return false;
+  const chiffres = (v.slice(4) + v.slice(0, 4)).replace(/[A-Z]/g, l => l.charCodeAt(0) - 55);
+  let reste = 0;
+  for (const c of chiffres) reste = (reste * 10 + Number(c)) % 97;
+  return reste === 1;
+}
+
 // Tout ce qu'il faut pour une QR-facture valable.
 function qrPossible(p) {
-  return Boolean(p.iban && p.titulaire && p.npa && p.localite);
+  return Boolean(ibanQR(p.iban) && p.titulaire && p.npa && p.localite);
 }
 
 function matriceQR(contenu) {

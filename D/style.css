@@ -133,6 +133,17 @@ form .bouton { justify-self: center; }
 #details[hidden] { display: none; }
 #merci { display: none; }
 .nom-prenom { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 2rem; }
+.aide-champ { text-transform: none; letter-spacing: 0; font-size: .9rem; color: var(--brun); opacity: .8; }
+#accompagnants { display: grid; gap: .8rem; min-width: 0; }
+.personne input:not([type=checkbox]) { width: 100%; min-width: 0; }
+.personne { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto auto; gap: .6rem 1.2rem; align-items: end; padding: .8rem 1rem; background: #fff; border: 1px solid var(--lin); }
+.personne .case { display: flex; align-items: center; gap: .4rem; padding-bottom: .7rem; cursor: pointer; }
+.personne .case input { accent-color: var(--terra); width: 1rem; height: 1rem; }
+.personne .retirer { border: none; background: none; color: var(--olive); font: 300 1.5rem var(--sans); line-height: 1; padding: 0 .2rem .6rem; cursor: pointer; }
+.personne .retirer:hover { color: var(--terra); }
+.ajouter-personne { justify-self: start; border: 1px dashed var(--olive-clair); background: none; color: var(--olive); font: 400 .75rem var(--sans); letter-spacing: .15em; text-transform: uppercase; padding: .7rem 1.2rem; cursor: pointer; }
+.ajouter-personne:hover { border-color: var(--terra); color: var(--terra); }
+@media (max-width: 520px) { .personne { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .personne .retirer { justify-self: end; } }
 @media (max-width: 520px) { .nom-prenom { grid-template-columns: 1fr; } }
 .pot-de-miel { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .erreur-envoi { text-align: center; color: var(--terra); font-size: .95rem; }
@@ -267,14 +278,13 @@ dialog form { margin-top: 1.2rem; }
 .etape summary:hover { color: var(--terra); }
 .etape summary:focus-visible { outline: 1px solid var(--terra); outline-offset: 4px; }
 .etape .replie { font-size: 1.05rem; line-height: 1.75; margin-top: 1rem; text-align: left; }
-.etape .replie .bouton { margin-top: 1.2rem; }
+.etape .replie .bouton { display: block; width: fit-content; margin: 1.2rem auto 0; }
 .etape .replie li { position: relative; padding-left: 1.1rem; list-style: none; }
 .etape .replie li + li { margin-top: .7rem; }
 .etape .replie li::before { content: ''; position: absolute; left: 0; top: .7em; width: 5px; height: 5px; border-radius: 50%; background: var(--terra); }
 
 .cliche { margin: 0; }
 .cliche .photo { aspect-ratio: 4/5; max-width: 340px; margin: 0 auto; }
-.cliche figcaption { font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: var(--olive); width: fit-content; margin: .5rem auto 0; padding: .1rem .7rem; background: var(--blanc); }
 
 /* Placement : 4 rangées de deux */
 .ceremonie     { grid-row: 1; grid-column: 1; }

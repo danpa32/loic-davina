@@ -232,8 +232,12 @@ rsvp:
   presence: Serez-vous des nôtres ?
   oui: Avec joie
   non: À regret, non
-  adultes: Adultes
-  enfants: Enfants
+  accompagnants: Qui vient avec vous ?
+  accompagnants_aide: "Ajoutez chaque personne qui vous accompagne : son nom nous aidera à préparer les tables."
+  ajouter_personne: + Ajouter une personne
+  enfant: Enfant
+  retirer: Retirer cette personne
+  max_personnes: 9
   regime: Régime alimentaire ou allergies
   regime_exemple: Végétarien, sans gluten…
   message: Un mot pour les mariés
@@ -245,7 +249,7 @@ rsvp:
   voir_programme: Découvrir le programme sans répondre tout de suite
   bouton_programme: Découvrir le programme
   # Site complet : encart qui renvoie vers la page RSVP
-  appel: Il nous reste une place à table, et elle porte votre nom.
+  appel: Il nous reste une place et elle porte ton nom.
   bouton_repondre: Répondre
   envoi_en_cours: Envoi en cours…
   erreur: "Oups, votre réponse n'est pas partie. Réessayez dans un instant, ou écrivez-nous directement."

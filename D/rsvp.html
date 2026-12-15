@@ -44,14 +44,19 @@
       <span class="radios"><label><input type="radio" name="p" value="oui" checked onchange="presence()"> <span data-t="oui"></span></label><label><input type="radio" name="p" value="non" onchange="presence()"> <span data-t="non"></span></label></span>
     </div>
     <div id="details">
-      <div class="nombres">
-        <div class="label"><span data-t="adultes"></span>
-          <span class="compteur"><button type="button" onclick="compter('adultes', -1)" aria-label="Un adulte de moins">−</button><input id="adultes" type="number" min="1" max="10" value="1" aria-label="Nombre d'adultes"><button type="button" onclick="compter('adultes', 1)" aria-label="Un adulte de plus">+</button></span>
-        </div>
-        <div class="label"><span data-t="enfants"></span>
-          <span class="compteur"><button type="button" onclick="compter('enfants', -1)" aria-label="Un enfant de moins">−</button><input id="enfants" type="number" min="0" max="10" value="0" aria-label="Nombre d'enfants"><button type="button" onclick="compter('enfants', 1)" aria-label="Un enfant de plus">+</button></span>
-        </div>
+      <div class="label"><span data-t="accompagnants"></span>
+        <p class="aide-champ" data-t="accompagnants_aide"></p>
+        <div id="accompagnants"></div>
+        <button type="button" class="ajouter-personne" onclick="ajouterPersonne()" data-t="ajouter_personne"></button>
       </div>
+      <template id="modele-personne">
+        <div class="personne">
+          <label><span data-t="prenom"></span><input class="p-prenom" autocomplete="off" required></label>
+          <label><span data-t="nom"></span><input class="p-nom" autocomplete="off" required></label>
+          <label class="case"><input type="checkbox" class="p-enfant"> <span data-t="enfant"></span></label>
+          <button type="button" class="retirer" onclick="this.closest('.personne').remove(); majPersonnes()" data-aria-label="retirer">×</button>
+        </div>
+      </template>
       <label><span data-t="regime"></span><input name="regime" data-placeholder="regime_exemple"></label>
     </div>
     <label><span data-t="message"></span><textarea name="message" rows="3"></textarea></label>

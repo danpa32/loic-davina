@@ -206,7 +206,7 @@ function afficherPaiement(p, montant) {
 
   if (p.twint) {
     const bloc = creer('div', 'moyen');
-    bloc.append(creer('p', 'kicker', t.par_twint), ligneCopiable(t.twint, p.twint), ligneCopiable(t.reference, p.reference));
+    bloc.append(creer('p', 'kicker', t.par_twint), ligneCopiable(t.twint, numeroTwint(p.twint)), ligneCopiable(t.reference, p.reference));
     blocs.push(bloc);
   }
   if (p.iban) {
@@ -227,6 +227,17 @@ function afficherPaiement(p, montant) {
   }
   if (!blocs.length) blocs.push(creer('p', null, t.paiement_absent));
   zone.replaceChildren(...blocs);
+}
+
+// Google Sheets avale le « + » d'un numéro : on le remet (079… → +41 79…, 41… → +41…).
+function numeroTwint(n) {
+  let v = String(n || '').replace(/[^\d+]/g, '');
+  if (!v) return '';
+  if (v.startsWith('00')) v = '+' + v.slice(2);
+  else if (v.startsWith('0')) v = '+41' + v.slice(1);
+  else if (!v.startsWith('+')) v = '+' + v;
+  const m = v.match(/^\+41(\d{2})(\d{3})(\d{2})(\d{2})$/);
+  return m ? `+41 ${m[1]} ${m[2]} ${m[3]} ${m[4]}` : v;
 }
 
 function ligneCopiable(etiquette, valeur, copiable = true) {

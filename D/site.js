@@ -64,12 +64,32 @@ function presence() {
   const non = document.querySelector('input[name="p"][value="non"]').checked;
   document.getElementById('details').hidden = non;
   document.querySelector('input[name="email"]').required = !non;
+  // Les lignes des accompagnants cachées ne doivent pas bloquer l'envoi.
+  document.querySelectorAll('#accompagnants input[required]').forEach(c => { c.disabled = non; });
   document.getElementById('envoi').textContent = non ? T.rsvp.bouton_non : T.rsvp.bouton_oui;
 }
-function compter(id, pas) {
-  const champ = document.getElementById(id);
-  const min = parseInt(champ.min, 10), max = parseInt(champ.max, 10);
-  champ.value = Math.min(max, Math.max(min, (parseInt(champ.value, 10) || min) + pas));
+// Personnes qui accompagnent : une ligne prénom / nom / enfant par personne.
+function ajouterPersonne() {
+  const liste = document.getElementById('accompagnants');
+  if (liste.children.length >= (T.rsvp.max_personnes || 9)) return;
+  const ligne = document.getElementById('modele-personne').content.firstElementChild.cloneNode(true);
+  remplir(ligne, T.rsvp);
+  // Le nom de famille de la personne qui répond est proposé d'office.
+  ligne.querySelector('.p-nom').value = document.getElementById('form').nom.value.trim();
+  liste.append(ligne);
+  ligne.querySelector('.p-prenom').focus();
+  majPersonnes();
+}
+function majPersonnes() {
+  const liste = document.getElementById('accompagnants');
+  document.querySelector('.ajouter-personne').hidden = liste.children.length >= (T.rsvp.max_personnes || 9);
+}
+function personnes() {
+  return [...document.querySelectorAll('#accompagnants .personne')].map(l => ({
+    prenom: l.querySelector('.p-prenom').value.trim(),
+    nom: l.querySelector('.p-nom').value.trim(),
+    enfant: l.querySelector('.p-enfant').checked
+  })).filter(p => p.prenom || p.nom);
 }
 // Envoie la réponse au Google Sheet des mariés (via Apps Script, voir apps-script/rsvp.gs).
 // Sans adresse rsvp.url dans textes.yml, la réponse n'est envoyée nulle part (mode maquette).
@@ -83,8 +103,7 @@ async function envoyer() {
     nom: form.nom.value.trim(),
     email: form.email.value.trim(),
     presence: non ? 'non' : 'oui',
-    adultes: non ? '' : document.getElementById('adultes').value,
-    enfants: non ? '' : document.getElementById('enfants').value,
+    personnes: non ? [] : personnes(),
     regime: non ? '' : form.regime.value.trim(),
     message: form.message.value.trim(),
     site_web: form.site_web.value
