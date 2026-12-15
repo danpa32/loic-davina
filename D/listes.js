@@ -17,19 +17,37 @@ function creer(tag, classe, texte) {
   return el;
 }
 
+// La dernière liste reçue est gardée dans le navigateur : à la visite suivante, elle
+// s'affiche tout de suite, puis la liste à jour la remplace dès qu'elle arrive.
+const CLE_LISTES = 'listes-mariage';
+
+function afficherListes(donnees) {
+  LISTES = donnees;
+  const etat = document.getElementById('etat');
+  const elements = estCadeaux() ? LISTES.cadeaux : LISTES.apero;
+  etat.textContent = elements.length ? '' : T.listes.vide;
+  etat.hidden = elements.length > 0;
+  if (estCadeaux()) afficherCadeaux(); else afficherApero();
+}
+
 async function pageListe() {
   const etat = document.getElementById('etat');
+  let dejaAffiche = false;
+  if (!LISTES) {
+    try {
+      const garde = JSON.parse(localStorage.getItem(CLE_LISTES));
+      if (garde && garde.ok) { afficherListes(garde); dejaAffiche = true; }
+    } catch (e) {}
+  } else dejaAffiche = true;
   try {
     const r = await fetch(T.rsvp.url + '?listes=1');
     const donnees = await r.json();
     if (!donnees.ok) throw new Error(donnees.erreur || 'refusé');
-    LISTES = donnees;
-    const elements = estCadeaux() ? LISTES.cadeaux : LISTES.apero;
-    etat.textContent = elements.length ? '' : T.listes.vide;
-    etat.hidden = elements.length > 0;
-    if (estCadeaux()) afficherCadeaux(); else afficherApero();
+    try { localStorage.setItem(CLE_LISTES, JSON.stringify(donnees)); } catch (e) {}
+    afficherListes(donnees);
   } catch (e) {
     console.error('Liste :', e);
+    if (dejaAffiche) return;   // on garde la liste déjà affichée
     etat.textContent = T.listes.erreur_chargement;
     etat.hidden = false;
   }

@@ -56,6 +56,7 @@ fetch('textes.yml', { cache: 'no-cache' })
     remplir(document.body, T);
     document.body.classList.remove('chargement');
     if (typeof pageListe === 'function') pageListe();
+    document.dispatchEvent(new Event('textes-poses'));
   })
   .catch(e => { console.error('textes.yml :', e); document.body.classList.add('erreur'); });
 

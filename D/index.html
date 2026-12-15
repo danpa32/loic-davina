@@ -52,30 +52,77 @@
 </section>
 
 <section id="lieux">
-  <svg class="sep" height="30"><use href="#branche"/></svg>
+  <svg class="sep" height="30" aria-hidden="true"><use href="#branche"/></svg>
   <p class="kicker" data-t="lieux.surtitre"></p>
   <h2 data-t="lieux.titre"></h2>
-  <div class="cartes">
-    <div class="carte" data-dans="lieux.ceremonie">
-      <p class="kicker" data-t="surtitre"></p><p class="heure" data-t="heure"></p><h3 data-t="nom"></h3>
-      <p data-t="adresse"></p>
-      <p class="pratique" data-t="pratique"></p>
-      <div class="actions"><a class="bouton" data-t="bouton_route" data-href="lien_route"></a><a class="bouton ligne" data-t="bouton_parking" data-href="lien_parking"></a></div>
-    </div>
-    <div class="cortege" data-dans="lieux.cortege">
+
+  <div class="parcours" id="parcours">
+    <svg class="fil" id="fil" aria-hidden="true" focusable="false"></svg>
+    <article class="etape ceremonie" data-dans="lieux.ceremonie">
       <p class="kicker" data-t="surtitre"></p>
-      <p class="fleche" aria-hidden="true"></p>
-      <p class="depart"><span data-t="heure"></span><span class="texte-depart" data-t="depart"></span></p>
+      <p class="heure" data-t="heure"></p>
+      <h3 data-t="nom"></h3>
+      <p class="adresse" data-t="adresse"></p>
+      <a class="bouton ligne" data-t="bouton_route" data-href="lien_route"></a>
+      <details>
+        <summary>Parkings &amp; train</summary>
+        <div class="replie">
+          <p data-t="pratique"></p>
+          <a class="bouton ligne" data-t="bouton_parking" data-href="lien_parking"></a>
+        </div>
+      </details>
+    </article>
+
+    <article class="etape etape-cortege" data-dans="lieux.cortege">
+      <p class="kicker" data-t="surtitre"></p>
+      <p class="heure" data-t="heure"></p>
+      <p class="depart" data-t="depart"></p>
       <p class="malin" data-t="texte"></p>
-      <ul data-liste="conseils"><template><li data-t="."></li></template></ul>
       <a class="bouton ligne" data-t="bouton" data-href="lien"></a>
-    </div>
-    <div class="carte" data-dans="lieux.apero">
-      <p class="kicker" data-t="surtitre"></p><p class="heure" data-t="heure"></p><h3 data-t="nom"></h3>
-      <p data-t="adresse"></p>
-      <p class="pratique" data-t="pratique"></p>
-      <div class="actions"><a class="bouton" data-t="bouton_route" data-href="lien_route"></a><a class="bouton ligne" data-t="bouton_parking" data-href="lien_parking"></a></div>
-    </div>
+      <details>
+        <summary>Le mode d'emploi</summary>
+        <div class="replie">
+          <ul data-liste="conseils"><template><li data-t="."></li></template></ul>
+        </div>
+      </details>
+    </article>
+
+    <figure class="cliche cliche-1">
+      <div class="photo">Photo à venir</div>
+      <figcaption>Juste mariés</figcaption>
+    </figure>
+
+    <article class="etape apero" data-dans="lieux.apero">
+      <p class="kicker" data-t="surtitre"></p>
+      <p class="heure" data-t="heure"></p>
+      <h3 data-t="nom"></h3>
+      <p class="adresse" data-t="adresse"></p>
+      <a class="bouton ligne" data-t="bouton_route" data-href="lien_route"></a>
+      <details>
+        <summary>Bon à savoir</summary>
+        <div class="replie"><p data-t="pratique"></p></div>
+      </details>
+    </article>
+
+    <figure class="cliche cliche-2">
+      <div class="photo">Photo à venir</div>
+      <figcaption>À la vôtre !</figcaption>
+    </figure>
+
+    <!-- Textes du dîner gardés ici, dans la maquette seulement (retirés de textes.yml). -->
+    <article class="etape diner">
+      <p class="kicker">Le dîner</p>
+      <p class="heure">19h30</p>
+      <p>Pour les invités du dîner : le mot de passe se trouve sur votre faire-part.</p>
+      <form class="acces" id="acces-diner">
+        <input id="code" placeholder="Mot de passe" aria-label="Mot de passe" autocomplete="off"><button class="bouton">Entrer</button>
+      </form>
+      <div class="secret-ouvert" id="diner-ouvert" hidden>
+        <h3>Château de Luins</h3>
+        <p>On ne bouge pas : la table est dressée sous le grand arbre du château.</p>
+        <p class="malice">Merci de garder le secret.</p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -131,5 +178,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 <script src="site.js"></script>
+<script src="fil.js"></script>
 </body>
 </html>

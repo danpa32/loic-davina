@@ -81,7 +81,7 @@ lieux:
     heure: 14h00
     nom: Temple d'Aubonne
     adresse: Place du Temple 20<br>1170 Aubonne
-    pratique: "Venez en avance : les parkings sont à 9–12 minutes à pied du temple, et les places sont comptées. Covoiturez !<br>Parkings (voir le plan) : <a href='https://maps.app.goo.gl/UHkZu1ze2eZzyAXB6' target='_blank' rel='noopener'>zone rose</a> · <a href='https://maps.app.goo.gl/L9WVESRNp7ptUPqA6' target='_blank' rel='noopener'>zone orange</a> · <a href='https://maps.app.goo.gl/beMr47moNu4fSoQh6' target='_blank' rel='noopener'>zone bleue</a><br>En train : arrêt Allaman, puis bus jusqu'à «&nbsp;Aubonne, Gare&nbsp;», et 6 minutes à pied."
+    pratique: "<strong>En voiture :</strong> Les parkings sont à 9–12 minutes à pied du temple. Regarder ou garer votre carosse ou accéder directement à une des zones: <a href='https://maps.app.goo.gl/UHkZu1ze2eZzyAXB6' target='_blank' rel='noopener'>zone rouge</a> · <a href='https://maps.app.goo.gl/L9WVESRNp7ptUPqA6' target='_blank' rel='noopener'>zone orange</a> · <a href='https://maps.app.goo.gl/beMr47moNu4fSoQh6' target='_blank' rel='noopener'>zone bleu</a><br><br><strong>En train :</strong> arrêt Allaman, puis bus jusqu'à «&nbsp;Aubonne, Gare&nbsp;», et 6 minutes à pied."
     bouton_route: Prendre la route
     lien_route: "https://www.google.com/maps/search/?api=1&query=Temple+d%27Aubonne,+Place+du+Temple+20,+1170+Aubonne"
     bouton_parking: Garer son carrosse
@@ -92,11 +92,10 @@ lieux:
     depart: Rassemblement à la sortie d'Aubonne, sur la petite route parallèle à la Route de Féchy
     texte: On suit la voiture des mariés, feux allumés et klaxons de rigueur. Dépasser est interdit, flâner est permis.
     conseils:
-      - "Rejoignez la <a href='https://maps.app.goo.gl/Y8Uu4u1NASgoAkRLA' target='_blank' rel='noopener'>Route de Féchy</a>, puis prenez la petite route parallèle, sur la droite."
+      - "Rejoignez la <a href='https://maps.app.goo.gl/Y8Uu4u1NASgoAkRLA' target='_blank' rel='noopener'>Route de Féchy</a>, puis prenez la petite route parallèle, sur la droite qui se trouve entre les vignes et la route principale."
       - "Roulez une minute jusqu'au croisement avec un chemin de campagne : c'est le <a href='https://maps.app.goo.gl/bsNZ7V8Hg8uUisdG6' target='_blank' rel='noopener'>point de rassemblement</a>. Attendez en file, les uns derrière les autres."
       - La voiture des mariés passera en tête. Suivez-la jusqu'au Château de Luins.
       - "On part à l'heure pile. En retard ou perdu ? Voici l'<a href='https://www.google.com/maps/dir/?api=1&origin=46.486279,6.378563&destination=Ch%C3%A2teau+de+Luins,+Route+du+Village+23,+1184+Luins&travelmode=driving' target='_blank' rel='noopener'>itinéraire complet</a>."
-      - Des rubans vous attendent au départ pour habiller vos rétroviseurs.
       - Sans voiture ? Les témoins vous trouvent une place.
     bouton: Point de départ
     lien: "https://maps.app.goo.gl/bsNZ7V8Hg8uUisdG6"
@@ -157,12 +156,12 @@ cadeaux:
   titre: Cadeaux &amp; apéro
   cadeaux:
     titre: Cadeaux
-    texte: Votre présence est notre plus beau cadeau. Si vous souhaitez nous gâter, quelques envies vous attendent.
+    texte: Votre présence est notre plus beau cadeau. Si vous souhaitez nous gâter, voici quelques-unes de nos envies.
     bouton: Voir la liste
     lien: cadeaux.html
   apero:
     titre: Aider pour l'apéro
-    texte: Le traiteur s'occupe d'une bonne partie, le reste vient de vous. Choisissez votre plateau !
+    texte: Choisissez votre plateau !
     bouton: Je mets la main à la pâte
     lien: apero.html
 
@@ -183,7 +182,7 @@ listes:
 liste_cadeaux:
   surtitre: Avec gratitude
   titre: La liste de cadeaux
-  intro: "Votre présence est notre plus beau cadeau. Si vous souhaitez nous gâter, voici quelques envies : participez à la hauteur de votre choix, tout rejoint une même cagnotte."
+  intro: "Participez à la hauteur de votre choix, tout rejoint une même cagnotte."
   reunis: déjà réunis
   offert: Offert, merci !
   bouton: Participer
@@ -207,7 +206,7 @@ liste_cadeaux:
 liste_apero:
   surtitre: Mettre la main à la pâte
   titre: "L'apéro, c'est vous !"
-  intro: "Le traiteur s'occupe de l'essentiel, et vous apportez le reste. Chaque élément est découpé en places : prenez-en une ou plusieurs. Merci de tout apporter prêt à servir, sur un plateau."
+  intro: "Nous avons prévu de bons petits plats et votre aide est la bienvenue. Chaque élément est découpé en places : prenez-en une ou plusieurs. Merci de tout apporter prêt à servir, sur un plateau."
   au_total: au total
   par_place: par place
   libres: "places libres sur"
