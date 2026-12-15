@@ -30,6 +30,20 @@ function afficherListes(donnees) {
   if (estCadeaux()) afficherCadeaux(); else afficherApero();
 }
 
+// Le script Google peut échouer au réveil, après un long moment sans visite : on réessaie deux fois.
+async function chargerListes(essai = 1) {
+  try {
+    const r = await fetch(T.rsvp.url + '?listes=1', { cache: 'no-store' });
+    const donnees = await r.json();
+    if (!donnees.ok) throw new Error(donnees.erreur || 'refusé');
+    return donnees;
+  } catch (e) {
+    if (essai >= 3) throw e;
+    await new Promise(ok => setTimeout(ok, 1500 * essai));
+    return chargerListes(essai + 1);
+  }
+}
+
 async function pageListe() {
   const etat = document.getElementById('etat');
   let dejaAffiche = false;
@@ -40,9 +54,7 @@ async function pageListe() {
     } catch (e) {}
   } else dejaAffiche = true;
   try {
-    const r = await fetch(T.rsvp.url + '?listes=1');
-    const donnees = await r.json();
-    if (!donnees.ok) throw new Error(donnees.erreur || 'refusé');
+    const donnees = await chargerListes();
     try { localStorage.setItem(CLE_LISTES, JSON.stringify(donnees)); } catch (e) {}
     afficherListes(donnees);
   } catch (e) {
@@ -262,4 +274,11 @@ function ligneCopiable(etiquette, valeur, copiable = true) {
 // « Rowena », « Rowena et Marc », « Rowena, Marc et Léa »
 function listeFrancaise(noms) {
   return noms.length < 2 ? noms.join('') : noms.slice(0, -1).join(', ') + ' et ' + noms[noms.length - 1];
+}
+
+// Boutons − et + du nombre de places (apéro), dans les limites du champ.
+function compter(id, pas) {
+  const champ = document.getElementById(id);
+  const min = Number(champ.min) || 0, max = champ.max === '' ? Infinity : Number(champ.max);
+  champ.value = Math.max(min, Math.min(max, (Number(champ.value) || 0) + pas));
 }
