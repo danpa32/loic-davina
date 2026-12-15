@@ -95,7 +95,7 @@
     const w = parcours.clientWidth, h = parcours.clientHeight;
 
     // Ordre du fil sur ordinateur (serpentin) et sur téléphone (ordre de la page).
-    const ordi = ['.ceremonie', '.cliche-1', '.etape-cortege', '.apero', '.cliche-2', '.diner'];
+    const ordi = ['.ceremonie', '.etape-cortege', '.cliche-1', '.apero', '.cliche-2', '.diner'];
     const tel  = ['.ceremonie', '.etape-cortege', '.cliche-1', '.apero', '.cliche-2', '.diner'];
     const bs = (w > 760 ? ordi : tel).map(boite);
     const noeuds = [];
@@ -154,7 +154,7 @@
   }
   // Le fil rattrape la cible en douceur (12 % de l'écart par image), et se rembobine un peu plus vite.
   function avancer() {
-    if (!principal) return;
+    if (!principal) { anim = 0; return; }   // pas encore dessiné : dessiner() relancera l'animation
     const y = lecture();
     const maintenant = performance.now(), dt = Math.min(64, maintenant - (dernier || maintenant)); dernier = maintenant;
     if (calme.matches) trace = y; else {
