@@ -88,27 +88,29 @@ lieux:
     lien_parking: "img/plan-parkings-aubonne.jpg"
   cortege:
     surtitre: Le cortège
-    heure: 16h30
+    heure: 16h00
     depart: Rassemblement à la sortie d'Aubonne, sur la petite route parallèle à la Route de Féchy
     texte: On suit la voiture des mariés, feux allumés et klaxons de rigueur. Dépasser est interdit, flâner est permis.
+    # Titre du mode d'emploi (il est ouvert d'office : c'est lui qu'on veut faire lire)
+    titre_conseils: Le mode d'emploi
     conseils:
       - "Rejoignez la <a href='https://maps.app.goo.gl/Y8Uu4u1NASgoAkRLA' target='_blank' rel='noopener'>Route de Féchy</a>, puis prenez la petite route parallèle, sur la droite qui se trouve entre les vignes et la route principale."
       - "Roulez une minute jusqu'au croisement avec un chemin de campagne : c'est le <a href='https://maps.app.goo.gl/bsNZ7V8Hg8uUisdG6' target='_blank' rel='noopener'>point de rassemblement</a>. Attendez en file, les uns derrière les autres."
+      - "La file est déjà longue ? Continuez sur la petite route jusqu'au croisement avec le <a href='https://www.google.com/maps/search/?api=1&query=46.48445,6.37525' target='_blank' rel='noopener'>chemin du Brez</a> et attendez-y : ce chemin rejoint la route principale, vous vous glisserez dans le cortège à son passage."
       - La voiture des mariés passera en tête. Suivez-la jusqu'au Château de Luins.
-      - "On part à l'heure pile. En retard ou perdu ? Voici l'<a href='https://www.google.com/maps/dir/?api=1&origin=46.486279,6.378563&destination=Ch%C3%A2teau+de+Luins,+Route+du+Village+23,+1184+Luins&travelmode=driving' target='_blank' rel='noopener'>itinéraire complet</a>."
+      - "On part à l'heure pile. En retard ou perdu ? Voici <a href='https://www.google.com/maps/dir/?api=1&origin=46.486279,6.378563&destination=Ch%C3%A2teau+de+Luins,+Route+du+Village+23,+1184+Luins&travelmode=driving' target='_blank' rel='noopener'>l'itinéraire complet</a>."
       - Sans voiture ? Les témoins vous trouvent une place.
-    bouton: Point de départ
-    lien: "https://maps.app.goo.gl/bsNZ7V8Hg8uUisdG6"
   apero:
     surtitre: Apéritif
-    heure: 17h00
+    heure: 16h30
     nom: Château de Luins
     adresse: Route du Village 23<br>1184 Luins
     pratique: "On trinque dans la cour du château. Talons hauts : les pavés et les graviers ne pardonnent rien, faites attention !"
+    parking: "<strong>Parking :</strong> un parking naturel en terre battue longe le <a href='https://www.google.com/maps/search/?api=1&query=Chemin+de+la+B%C3%A2tie,+1184+Luins' target='_blank' rel='noopener'>chemin de la Bâtie</a>, jusqu'au premier virage au bout du chemin."
     bouton_route: Prendre la route
     lien_route: "https://maps.app.goo.gl/SRNmRn5TQ62iguEZ8"
     bouton_parking: Garer son carrosse
-    lien_parking: "#"
+    lien_parking: "https://www.google.com/maps/search/?api=1&query=Chemin+de+la+B%C3%A2tie,+1184+Luins"
 
 programme:
   surtitre: Le déroulé de la soirée
@@ -118,9 +120,9 @@ programme:
       texte: Le « oui »
     - heure: 16h00
       texte: Portraits &amp; embrassades
-    - heure: 17h00
+    - heure: 16h30
       texte: Apéritif dans la cour du château
-    - heure: 19h30
+    - heure: 19h00
       texte: Dîner
     - heure: 22h00
       texte: Première danse
@@ -233,7 +235,7 @@ rsvp:
   oui: Avec joie
   non: À regret, non
   accompagnants: Qui vient avec vous ?
-  accompagnants_aide: "Ajoutez chaque personne qui vous accompagne : son nom nous aidera à préparer les tables."
+  accompagnants_aide: "Ajoutez chaque personne qui vous accompagne : son nom nous aidera à préparer les féstivités."
   ajouter_personne: + Ajouter une personne
   enfant: Enfant
   retirer: Retirer cette personne

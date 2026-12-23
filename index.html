@@ -3,13 +3,182 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Loïc & Davina</title>
-<!-- l'ancienne adresse /loic-davina/ redirige vers le save the date -->
-<meta http-equiv="refresh" content="0; url=enveloppe/">
-<link rel="canonical" href="enveloppe/">
-<script>location.replace("enveloppe/" + location.search + location.hash);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body>
-<p><a href="enveloppe/">Loïc &amp; Davina — Save the date</a></p>
+<body class="chargement" data-page="site">
+<div id="erreur-textes">Les textes n'ont pas pu être chargés (fichier textes.yml).<br>Ouvre le site via un serveur (python3 -m http.server), pas en double-cliquant sur le fichier.</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="branche" viewBox="0 0 140 30" fill="none" stroke="currentColor" stroke-width="1">
+    <path d="M5 15 H135"/>
+    <path d="M30 15 q8 -12 18 -10 q-6 9 -18 10z M50 15 q8 12 18 10 q-6 -9 -18 -10z M70 15 q8 -12 18 -10 q-6 9 -18 10z M90 15 q8 12 18 10 q-6 -9 -18 -10z"/>
+    <circle cx="115" cy="12" r="3"/><circle cx="22" cy="18" r="3"/>
+  </symbol>
+</svg>
+
+<nav data-liste="menu"><template><a data-t="texte" data-href="lien"></a></template></nav>
+
+<section id="accueil">
+  <div class="cadre">
+    <div class="mono" data-t="accueil.monogramme"></div>
+    <p class="kicker" data-t="accueil.invitation"></p>
+    <h1 data-t="accueil.prenoms"></h1>
+    <svg class="sep" style="margin-top:1.8rem;margin-bottom:0" height="30"><use href="#branche"/></svg>
+    <p class="date" data-t="accueil.date"></p>
+    <p class="malice lettre" data-t="accueil.phrase"></p>
+  </div>
+</section>
+
+<section id="maries">
+  <svg class="sep" height="30"><use href="#branche"/></svg>
+  <p class="kicker" data-t="maries.surtitre"></p>
+  <h2 data-t="maries.titre"></h2>
+  <div class="portraits" data-liste="maries.portraits">
+    <template><div><div class="photo" data-t="photo"></div><h3 data-t="prenom"></h3><p data-t="texte"></p></div></template>
+  </div>
+  <ul class="frise" data-liste="maries.histoire">
+    <template><li><small data-t="quand"></small><b data-t="titre"></b><span data-t="texte"></span></li></template>
+  </ul>
+  <div class="quiz">
+    <p class="kicker" data-t="maries.quiz.surtitre"></p>
+    <h3 data-t="maries.quiz.question"></h3>
+    <div class="choix" data-liste="maries.quiz.choix"><template><button class="bouton ligne" data-t="." onclick="repondre()"></button></template></div>
+    <p class="malice" id="reponse"></p>
+  </div>
+</section>
+
+<section id="lieux">
+  <svg class="sep" height="30" aria-hidden="true"><use href="#branche"/></svg>
+  <p class="kicker" data-t="lieux.surtitre"></p>
+  <h2 data-t="lieux.titre"></h2>
+
+  <div class="parcours" id="parcours">
+    <svg class="fil" id="fil" aria-hidden="true" focusable="false"></svg>
+    <article class="etape ceremonie" data-dans="lieux.ceremonie">
+      <p class="kicker" data-t="surtitre"></p>
+      <p class="heure" data-t="heure"></p>
+      <h3 data-t="nom"></h3>
+      <p class="adresse" data-t="adresse"></p>
+      <a class="bouton ligne" data-t="bouton_route" data-href="lien_route"></a>
+      <details>
+        <summary>Parkings &amp; train</summary>
+        <div class="replie">
+          <p data-t="pratique"></p>
+          <a class="bouton ligne" data-t="bouton_parking" data-href="lien_parking"></a>
+        </div>
+      </details>
+    </article>
+
+    <article class="etape etape-cortege" data-dans="lieux.cortege">
+      <p class="kicker" data-t="surtitre"></p>
+      <p class="heure" data-t="heure"></p>
+      <p class="depart" data-t="depart"></p>
+      <p class="malin" data-t="texte"></p>
+      <details open>
+        <summary data-t="titre_conseils"></summary>
+        <div class="replie">
+          <ul data-liste="conseils"><template><li data-t="."></li></template></ul>
+        </div>
+      </details>
+    </article>
+
+    <figure class="cliche cliche-1">
+      <div class="photo">Photo à venir</div>
+    </figure>
+
+    <article class="etape apero" data-dans="lieux.apero">
+      <p class="kicker" data-t="surtitre"></p>
+      <p class="heure" data-t="heure"></p>
+      <h3 data-t="nom"></h3>
+      <p class="adresse" data-t="adresse"></p>
+      <a class="bouton ligne" data-t="bouton_route" data-href="lien_route"></a>
+      <details>
+        <summary>Parking &amp; bon à savoir</summary>
+        <div class="replie">
+          <p data-t="parking"></p>
+          <p data-t="pratique"></p>
+          <a class="bouton ligne" data-t="bouton_parking" data-href="lien_parking"></a>
+        </div>
+      </details>
+    </article>
+
+    <figure class="cliche cliche-2">
+      <div class="photo">Photo à venir</div>
+    </figure>
+
+    <!-- Textes du dîner gardés ici, dans la maquette seulement (retirés de textes.yml). -->
+    <article class="etape diner">
+      <p class="kicker">Le dîner</p>
+      <p class="heure">19h00</p>
+      <p>Pour les invités du dîner : le mot de passe se trouve sur votre faire-part.</p>
+      <form class="acces" id="acces-diner">
+        <input id="code" placeholder="Mot de passe" aria-label="Mot de passe" autocomplete="off"><button class="bouton">Entrer</button>
+      </form>
+      <div class="secret-ouvert" id="diner-ouvert" hidden>
+        <h3>Château de Luins</h3>
+        <p>On ne bouge pas : la table est dressée sous le grand arbre du château.</p>
+        <p class="malice">Merci de garder le secret.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="programme">
+  <svg class="sep" height="30"><use href="#branche"/></svg>
+  <p class="kicker" data-t="programme.surtitre"></p>
+  <h2 data-t="programme.titre"></h2>
+  <div class="prog cadre" data-liste="programme.etapes">
+    <template><div><span data-t="heure"></span><p data-t="texte"></p></div></template>
+  </div>
+  <p class="malice" data-t="programme.tenue"></p>
+</section>
+
+<section id="contacts">
+  <svg class="sep" height="30"><use href="#branche"/></svg>
+  <p class="kicker" data-t="contacts.surtitre"></p>
+  <h2 data-t="contacts.titre"></h2>
+  <div class="equipe" data-liste="contacts.personnes">
+    <template><div><div class="rond"></div><h3 data-t="nom"></h3><small data-t="role"></small><p data-t="telephone"></p></div></template>
+  </div>
+  <div style="margin-top:3rem" data-liste="contacts.questions">
+    <template><details><summary data-t="question"></summary><p data-t="reponse"></p></details></template>
+  </div>
+</section>
+
+<section id="cadeaux">
+  <svg class="sep" height="30"><use href="#branche"/></svg>
+  <p class="kicker" data-t="cadeaux.surtitre"></p>
+  <h2 data-t="cadeaux.titre"></h2>
+  <div class="duo">
+    <div data-dans="cadeaux.cadeaux">
+      <h3 data-t="titre"></h3>
+      <p data-t="texte"></p>
+      <a class="bouton" data-t="bouton" data-href="lien"></a>
+    </div>
+    <div data-dans="cadeaux.apero">
+      <h3 data-t="titre"></h3>
+      <p data-t="texte"></p>
+      <a class="bouton" data-t="bouton" data-href="lien"></a>
+    </div>
+  </div>
+</section>
+
+<section id="rsvp" class="appel-rsvp" data-dans="rsvp">
+  <svg class="sep" height="30"><use href="#branche"/></svg>
+  <p class="kicker" data-t="surtitre"></p>
+  <h2 data-t="titre"></h2>
+  <p class="malice" data-t="appel"></p>
+  <a class="bouton" href="rsvp.html" data-t="bouton_repondre"></a>
+</section>
+
+<footer data-t="site.pied"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script src="site.js"></script>
+<script src="fil.js"></script>
 </body>
 </html>

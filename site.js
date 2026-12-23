@@ -49,7 +49,8 @@ fetch('textes.yml', { cache: 'no-cache' })
     // Pendant la période des réponses, l'accueil envoie d'abord vers la page RSVP.
     // Un lien avec ancre (#programme, #accueil…) montre le site complet sans détour.
     if (document.body.dataset.page === 'site' && T.site.accueil === 'rsvp' && !location.hash) {
-      location.replace('rsvp.html');
+      // En ligne, GitHub Pages sert rsvp.html à l'adresse /rsvp ; en local il faut le .html.
+      location.replace(location.hostname.endsWith('loic-davina.ch') ? 'rsvp' : 'rsvp.html');
       return;
     }
     document.title = T.site.titre_onglet;
