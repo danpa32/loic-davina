@@ -1,4 +1,4 @@
-// Pages cadeaux.html et apero.html.
+// Pages cadeaux et apero.
 // La liste vient du Google Sheet des mariés (Apps Script, adresse rsvp.url de textes.yml) ;
 // chaque participation ou inscription y est renvoyée. Le contenu du Sheet est toujours
 // inséré comme texte (textContent), jamais comme HTML.

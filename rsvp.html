@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="chargement page-rsvp" data-page="rsvp">
-<div id="erreur-textes">Les textes n'ont pas pu être chargés (fichier textes.yml).<br>Ouvre le site via un serveur (python3 -m http.server), pas en double-cliquant sur le fichier.</div>
+<div id="erreur-textes">Les textes n'ont pas pu être chargés (fichier textes.yml).<br>Ouvre le site via le serveur d’aperçu (python3 serveur.py), pas en double-cliquant sur le fichier.</div>
 
 <svg width="0" height="0" style="position:absolute">
   <symbol id="branche" viewBox="0 0 140 30" fill="none" stroke="currentColor" stroke-width="1">
@@ -65,9 +65,23 @@
   </form>
   <div id="merci">
     <p class="malice" style="font-size:1.6rem" id="merci-texte"></p>
-    <a class="bouton ligne" href="index.html#accueil" data-t="bouton_programme"></a>
+    <a class="bouton ligne" href="accueil#accueil" data-t="bouton_programme"></a>
   </div>
-  <p class="vers-programme" id="vers-programme"><a href="index.html#accueil" data-t="voir_programme"></a></p>
+</section>
+
+<section id="deja" data-dans="rsvp.deja">
+  <p class="kicker" data-t="surtitre"></p>
+  <p class="deja-texte" data-t="texte"></p>
+  <a class="bouton ligne" href="accueil#accueil" data-t="bouton_programme"></a>
+  <form id="verif" class="verif" onsubmit="event.preventDefault(); verifierInscription();">
+    <p class="deja-question" data-t="question"></p>
+    <div class="nom-prenom">
+      <label><span data-t="prenom"></span><input name="prenom" autocomplete="given-name" required></label>
+      <label><span data-t="nom"></span><input name="nom" autocomplete="family-name" required></label>
+    </div>
+    <button class="bouton" id="verif-bouton" data-t="bouton_verifier"></button>
+    <p id="verif-resultat" class="verif-resultat" role="status" hidden></p>
+  </form>
 </section>
 
 <footer data-t="site.pied"></footer>

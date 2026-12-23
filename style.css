@@ -102,6 +102,7 @@ p + p { margin-top: 1rem; }
 /* Contacts */
 .equipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem; }
 .rond { width: 110px; height: 110px; border-radius: 50%; background: var(--lin); margin: 0 auto 1rem; border: 1px solid var(--olive-clair); }
+.rond.avec-photo { background-size: cover; background-position: center; }
 .equipe small { display: block; color: var(--terra); letter-spacing: .15em; text-transform: uppercase; font-size: .7rem; }
 details { text-align: left; border-bottom: 1px solid var(--lin); padding: 1rem 0; max-width: 560px; margin: 0 auto; }
 summary { cursor: pointer; font-family: var(--serif); font-size: 1.25rem; color: var(--olive); }
@@ -154,9 +155,6 @@ form .bouton { justify-self: center; }
 .page-rsvp #accueil .cadre { padding: 2.5rem 2rem; }
 .page-rsvp #accueil h1 { font-size: clamp(2.6rem, 8vw, 4.2rem); }
 .page-rsvp #rsvp { margin-top: 3rem; }
-.vers-programme { margin-top: 2.5rem; font-size: .9rem; }
-.vers-programme a { color: var(--olive); }
-.vers-programme a:hover { color: var(--terra); }
 .appel-rsvp .bouton { margin-top: 2rem; }
 
 footer { text-align: center; padding: 3rem 1rem; font-family: var(--serif); font-style: italic; color: var(--olive); border-top: 1px solid var(--lin); }
@@ -322,3 +320,19 @@ dialog form { margin-top: 1.2rem; }
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .etape .replie a:not(.bouton):hover { color: var(--olive); }
+
+/* Page RSVP : encart « Déjà répondu ? » entre la carte et le formulaire */
+.page-rsvp #deja { max-width: 560px; margin: 4rem auto 3rem; padding: 2.2rem 2rem 2rem; background: #fff; border: 1px solid var(--lin); text-align: center; }
+#deja .kicker { margin-bottom: .5rem; }
+#deja .deja-texte { font-family: var(--serif); font-style: italic; font-size: 1.2rem; }
+#deja > .bouton { margin-top: 1rem; }
+#deja .verif { margin-top: 1.8rem; padding-top: 1.5rem; border-top: 1px solid var(--lin); display: grid; gap: 1rem; text-align: left; }
+#deja .deja-question { text-align: center; font-size: .95rem; }
+#deja .verif .bouton { justify-self: center; margin-top: .3rem; }
+.verif-resultat { text-align: center; font-size: .95rem; color: var(--brun); }
+.verif-resultat.ok { color: var(--olive); font-weight: 400; }
+@media (max-width: 520px) { .page-rsvp #deja { padding: 1.8rem 1.3rem; margin-left: 1rem; margin-right: 1rem; } }
+
+/* Photos des lieux : recadrées dans l'arche sans être déformées */
+.cliche .photo:has(img) { padding: 0; overflow: hidden; position: relative; }
+.cliche .photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }

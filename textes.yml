@@ -10,9 +10,9 @@
 site:
   titre_onglet: "Loïc & Davina · 12 juin 2027"
   pied: "Loïc &amp; Davina · 12 juin 2027"
-  # Page d'arrivée sur le site :
-  #   rsvp      = on arrive d'abord sur le formulaire de réponse (période des réponses)
-  #   programme = on arrive sur le site complet (après la date limite)
+  # Où mène loic-davina.ch (l'adresse du QR code) :
+  #   rsvp      = vers loic-davina.ch/rsvp, le formulaire de réponse (période des réponses)
+  #   programme = vers loic-davina.ch/accueil, le site complet (après la date limite)
   accueil: rsvp
 
 menu:
@@ -106,22 +106,38 @@ lieux:
     nom: Château de Luins
     adresse: Route du Village 23<br>1184 Luins
     pratique: "On trinque dans la cour du château. Talons hauts : les pavés et les graviers ne pardonnent rien, faites attention !"
-    parking: "<strong>Parking :</strong> un parking naturel en terre battue longe le <a href='https://www.google.com/maps/search/?api=1&query=Chemin+de+la+B%C3%A2tie,+1184+Luins' target='_blank' rel='noopener'>chemin de la Bâtie</a>, jusqu'au premier virage au bout du chemin."
+    parking: "<strong>Parking :</strong> un parking naturel en terre battue vous attend entre la Route du Village et le chemin de la Bâtie</a>, à deux pas du château."
     bouton_route: Prendre la route
     lien_route: "https://maps.app.goo.gl/SRNmRn5TQ62iguEZ8"
     bouton_parking: Garer son carrosse
-    lien_parking: "https://www.google.com/maps/search/?api=1&query=Chemin+de+la+B%C3%A2tie,+1184+Luins"
+    lien_parking: "https://maps.app.goo.gl/EBL7pvjVBwyoBv969"
+  # Photos dans les arches. Réglages du cadrage :
+  #   cadrage : "gauche-droite haut-bas", en %. 0% = bord gauche / bord du haut, 100% = bord droit / bas.
+  #             Ex. "50% 0%" = centré, collé en haut. Plus le 2e chiffre est petit, plus on voit le haut.
+  #   zoom    : 1 = toute la largeur de la photo. 1.2 = 20 % plus serré, centré sur le point « cadrage ».
+  #             Le premier chiffre (gauche-droite) n'a d'effet qu'avec un zoom plus grand que 1.
+  photos:
+    apres_cortege:
+      image: img/photo-vignes.jpg
+      description: Loïc et Davina dans les vignes, au soleil couchant
+      cadrage: "50% 0%"
+      zoom: 1
+    apres_apero:
+      image: img/photo-lac.jpg
+      description: Loïc et Davina face au lac, au soleil couchant
+      cadrage: "50% 38%"
+      zoom: 1
 
 programme:
   surtitre: Le déroulé de la soirée
   titre: Carte du bal
   etapes:
-    - heure: 14h30
+    - heure: 14h00
       texte: Le « oui »
-    - heure: 16h00
-      texte: Portraits &amp; embrassades
+    - heure: 15h30
+      texte: Allée d'honneur
     - heure: 16h30
-      texte: Apéritif dans la cour du château
+      texte: Embrassades, photos et apéritif dans la cour du château
     - heure: 19h00
       texte: Dîner
     - heure: 22h00
@@ -130,26 +146,28 @@ programme:
       texte: La piste vous appartient
     - heure: "…"
       texte: Ce qui suit reste entre nous
-  tenue: "Code vestimentaire : chic, avec une pointe d'audace.<br>Messieurs, la cravate est de rigueur, jusqu'à ce qu'elle ne le soit plus."
+  tenue: "Code vestimentaire : chic, avec une pointe d'audace.<br>Messieurs, la cravate ou le noeud pap est de rigueur, jusqu'à ce qu'elle ne le soit plus."
 
 contacts:
   surtitre: Une question ?
   titre: Contacts
+  # photo (facultatif) : image ronde, carrée de préférence, dans le dossier img/
   personnes:
+    - nom: Charles Francano
+      photo: img/mc-charles.jpg
+      role: Maître de cérémonie de la journée
+      telephone: +41 78 833 45 41
+    - nom: Ariane Francano
+      photo: img/mc-ariane.jpg
+      role: Maître de cérémonie de la journée
+      telephone: +41 78 921 69 31
     - nom: Prénom Nom
-      role: Maître de cérémonie
+      role: Maître de cérémonie de la soirée
       telephone: 079 000 00 00
-    - nom: Prénom Nom
-      role: Témoin de Loïc
-      telephone: 079 000 00 00
-    - nom: Prénom Nom
-      role: Témoin de Davina
-      telephone: 079 000 00 00
+    
   questions:
     - question: Les enfants sont-ils les bienvenus ?
-      reponse: Réponse à compléter avec les mariés.
-    - question: Où dormir ?
-      reponse: Quelques hôtels et chambres d'hôtes à proximité, liste à venir.
+      reponse: Oui, mais pas en dessous de 4 ans sauf exception discuté avec les mariés
     - question: Puis-je préparer une surprise ?
       reponse: Avec plaisir, mais parlez-en d'abord au maître de cérémonie.
 
@@ -160,12 +178,12 @@ cadeaux:
     titre: Cadeaux
     texte: Votre présence est notre plus beau cadeau. Si vous souhaitez nous gâter, voici quelques-unes de nos envies.
     bouton: Voir la liste
-    lien: cadeaux.html
+    lien: cadeaux
   apero:
     titre: Aider pour l'apéro
     texte: Choisissez votre plateau !
     bouton: Je mets la main à la pâte
-    lien: apero.html
+    lien: apero
 
 # Textes communs aux pages Cadeaux et Apéro
 listes:
@@ -248,10 +266,23 @@ rsvp:
   merci_oui: "Votre place est gardée au chaud. On a déjà hâte de trinquer avec vous !"
   merci_non: "Vous allez nous manquer !"
   # Page RSVP : lien vers le reste du site
-  voir_programme: Découvrir le programme sans répondre tout de suite
   bouton_programme: Découvrir le programme
   # Site complet : encart qui renvoie vers la page RSVP
   appel: Il nous reste une place et elle porte ton nom.
+  # Page RSVP : encart entre la carte des mariés et le formulaire
+  deja:
+    surtitre: Déjà répondu ?
+    texte: "Vous avez déjà rempli le RSVP ? Le programme vous attend."
+    bouton_programme: Accéder au programme
+    question: "Un doute ? Entrez votre prénom et votre nom, on vérifie pour vous."
+    prenom: Prénom
+    nom: Nom
+    bouton_verifier: Vérifier
+    en_cours: On cherche…
+    # {prenom} est remplacé par le prénom entré
+    trouve: "C'est tout bon, {prenom} : votre réponse est bien arrivée. Rendez-vous au programme !"
+    pas_trouve: "Nous ne trouvons pas encore de réponse à ce nom. Vérifiez l'orthographe, ou remplissez le formulaire ci-dessus."
+    erreur: "La vérification n'a pas fonctionné. Réessayez dans un instant."
   bouton_repondre: Répondre
   envoi_en_cours: Envoi en cours…
   erreur: "Oups, votre réponse n'est pas partie. Réessayez dans un instant, ou écrivez-nous directement."
